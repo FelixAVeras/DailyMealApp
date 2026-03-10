@@ -1,4 +1,4 @@
-package com.example.dailymeal
+package com.felixdev.dailymeal
 
 import io.flutter.embedding.android.FlutterActivity
 

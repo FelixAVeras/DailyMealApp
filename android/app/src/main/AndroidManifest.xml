@@ -1,10 +1,10 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.felixdev.dailymeal">
     <application
-        android:label="dailymeal"
+        android:label="DailyMeal"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/launcher_icon">
         <activity
-            android:name=".MainActivity"
+            android:name="com.felixdev.dailymeal.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""
