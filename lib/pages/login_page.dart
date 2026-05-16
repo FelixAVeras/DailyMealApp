@@ -1,6 +1,7 @@
 import 'package:dailymeal/helpers/appColors.dart';
-import 'package:flutter/material.dart';
 import 'package:dailymeal/pages/home_page.dart';
+import 'package:flutter/material.dart';
+import 'package:dailymeal/pages/journal/journal_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

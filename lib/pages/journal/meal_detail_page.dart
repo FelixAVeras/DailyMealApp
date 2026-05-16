@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:dailymeal/helpers/appColors.dart';
 import 'package:dailymeal/helpers/sql_helper.dart';
 import 'package:dailymeal/models/meal_model.dart';
-import 'package:dailymeal/pages/add_meal_page.dart';
+import 'package:dailymeal/pages/journal/add_meal_page.dart';
 import 'package:flutter/material.dart';
 
 class MealDetailPage extends StatelessWidget {

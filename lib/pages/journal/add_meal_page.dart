@@ -16,15 +16,14 @@ class AddMealPage extends StatefulWidget {
 }
 
 class _AddMealPageState extends State<AddMealPage> {
-  // ─── Estado ───────────────────────────────────────────────────────────────
-  File?   _image;
-  bool    _isSaving   = false;
-  bool    get _isEditing => widget.meal != null;
+  File? _image;
+  bool _isSaving   = false;
+  bool get _isEditing => widget.meal != null;
 
-  final _formKey              = GlobalKey<FormState>();
-  final _nameController       = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
   final _descriptionController = TextEditingController();
-  final _picker               = ImagePicker();
+  final _picker = ImagePicker();
 
   String _selectedType = 'Almuerzo';
 
@@ -37,11 +36,12 @@ class _AddMealPageState extends State<AddMealPage> {
   @override
   void initState() {
     super.initState();
-    // Pre-llenar si estamos editando
+    
     if (_isEditing) {
-      _nameController.text        = widget.meal!.name;
+      _nameController.text = widget.meal!.name;
       _descriptionController.text = widget.meal!.description;
-      _selectedType               = widget.meal!.type;
+      _selectedType = widget.meal!.type;
+      
       if (widget.meal!.imagePath != null) {
         _image = File(widget.meal!.imagePath!);
       }
@@ -52,15 +52,14 @@ class _AddMealPageState extends State<AddMealPage> {
   void dispose() {
     _nameController.dispose();
     _descriptionController.dispose();
+
     super.dispose();
   }
 
-  // ─── Imagen ───────────────────────────────────────────────────────────────
-
   void _showImageSourceSheet() {
     showModalBottomSheet(
-      context : context,
-      shape   : const RoundedRectangleBorder(
+      context: context,
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder : (ctx) => SafeArea(
@@ -69,28 +68,28 @@ class _AddMealPageState extends State<AddMealPage> {
           children: [
             const SizedBox(height: 12),
             Container(
-              width : 40, height: 4,
+              width: 40, height: 4,
               decoration: BoxDecoration(
-                color        : AppColors.grey300,
-                borderRadius : BorderRadius.circular(2),
+                color: AppColors.grey300,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
             const SizedBox(height: 16),
             ListTile(
-              leading : const Icon(Icons.camera_alt_outlined, color: AppColors.moss),
-              title   : const Text('Tomar foto'),
-              onTap   : () { Navigator.pop(ctx); _pickImage(ImageSource.camera); },
+              leading: const Icon(Icons.camera_alt_outlined, color: AppColors.moss),
+              title: const Text('Tomar foto'),
+              onTap: () { Navigator.pop(ctx); _pickImage(ImageSource.camera); },
             ),
             ListTile(
-              leading : const Icon(Icons.photo_library_outlined, color: AppColors.moss),
-              title   : const Text('Elegir de galería'),
-              onTap   : () { Navigator.pop(ctx); _pickImage(ImageSource.gallery); },
+              leading: const Icon(Icons.photo_library_outlined, color: AppColors.moss),
+              title: const Text('Elegir de galería'),
+              onTap: () { Navigator.pop(ctx); _pickImage(ImageSource.gallery); },
             ),
             if (_image != null)
               ListTile(
-                leading : const Icon(Icons.delete_outline, color: AppColors.error),
-                title   : const Text('Quitar foto', style: TextStyle(color: AppColors.error)),
-                onTap   : () { Navigator.pop(ctx); setState(() => _image = null); },
+                leading: const Icon(Icons.delete_outline, color: AppColors.error),
+                title: const Text('Quitar foto', style: TextStyle(color: AppColors.error)),
+                onTap: () { Navigator.pop(ctx); setState(() => _image = null); },
               ),
             const SizedBox(height: 16),
           ],
@@ -102,15 +101,14 @@ class _AddMealPageState extends State<AddMealPage> {
   Future<void> _pickImage(ImageSource source) async {
     final XFile? picked = await _picker.pickImage(
       source      : source,
-      imageQuality: 85,   // Comprime un poco para no saturar almacenamiento
+      imageQuality: 85,
       maxWidth    : 1200,
     );
+
     if (picked != null) {
       setState(() => _image = File(picked.path));
     }
   }
-
-  // ─── Guardar ──────────────────────────────────────────────────────────────
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
@@ -119,12 +117,12 @@ class _AddMealPageState extends State<AddMealPage> {
 
     try {
       final meal = Meal(
-        id          : widget.meal?.id,
-        name        : _nameController.text.trim(),
-        description : _descriptionController.text.trim(),
-        date        : widget.meal?.date ?? DateTime.now().toIso8601String(),
-        type        : _selectedType,
-        imagePath   : _image?.path,
+        id: widget.meal?.id,
+        name: _nameController.text.trim(),
+        description: _descriptionController.text.trim(),
+        date: widget.meal?.date ?? DateTime.now().toIso8601String(),
+        type: _selectedType,
+        imagePath: _image?.path,
       );
 
       if (_isEditing) {
@@ -136,12 +134,13 @@ class _AddMealPageState extends State<AddMealPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content         : Text(_isEditing ? 'Comida actualizada ✓' : 'Comida guardada ✓'),
-            backgroundColor : AppColors.success,
-            behavior        : SnackBarBehavior.floating,
+            content: Text(_isEditing ? 'Comida actualizada ✓' : 'Comida guardada ✓'),
+            backgroundColor: AppColors.success,
+            behavior: SnackBarBehavior.floating,
           ),
         );
-        Navigator.pop(context, true); // true = hubo cambios
+        
+        Navigator.pop(context, true);
       }
     } catch (e) {
       if (mounted) {

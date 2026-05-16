@@ -8,9 +8,9 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:dailymeal/models/meal_model.dart';
 import 'package:dailymeal/helpers/sql_helper.dart';
-import 'package:dailymeal/pages/add_meal_page.dart';
+import 'package:dailymeal/pages/journal/add_meal_page.dart';
 import 'package:dailymeal/pages/login_page.dart';
-import 'package:dailymeal/pages/meal_detail_page.dart';
+import 'package:dailymeal/pages/journal/meal_detail_page.dart';
 
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
