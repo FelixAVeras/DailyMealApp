@@ -131,6 +131,7 @@ class _ExpandableFabState extends State<ExpandableFab>
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
         child: FloatingActionButton(
+          heroTag: 'fab_home_page', 
           backgroundColor: AppColors.brown,
           foregroundColor: Colors.white,
           elevation: 2,

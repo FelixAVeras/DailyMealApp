@@ -1,5 +1,10 @@
 import 'package:dailymeal/helpers/appColors.dart';
 import 'package:dailymeal/helpers/sql_helper.dart';
+import 'package:dailymeal/models/recipeModel.dart';
+import 'package:dailymeal/pages/recipe/addRecipePage.dart';
+import 'package:dailymeal/pages/recipe/mockRecipe.dart';
+import 'package:dailymeal/pages/recipe/recipeCard.dart';
+import 'package:dailymeal/pages/recipe/recipeDetails_page.dart';
 import 'package:flutter/material.dart';
 
 class RecipePage extends StatefulWidget {
@@ -11,164 +16,131 @@ class RecipePage extends StatefulWidget {
 
 class _RecipePageState extends State<RecipePage> {
   final DBService _dbService = DBService();
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  final List<Recipe> _recipes = mockRecipes;
 
   @override
   void initState() {
     super.initState();
+    
+    _searchController.addListener(() {
+      setState(() => _searchQuery = _searchController.text);
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      // Usamos NestedScrollView para unir el scroll del AppBar con la lista de tarjetas
-      body: NestedScrollView(
-        headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-          return <Widget>[
-            SliverAppBar(
-              expandedHeight: 150.0, // Altura del AppBar cuando está estirado
-              floating: false,
-              pinned: true,          // Mantiene la barra superior fija al hacer scroll
-              backgroundColor: AppColors.brown, // Tu color personalizado
-              foregroundColor: Colors.white,
-              
-              // Título "Recetas" que se desvanece/encoge al subir
-              flexibleSpace: const FlexibleSpaceBar(
-                titlePadding: EdgeInsetsDirectional.only(start: 56.0, bottom: 66.0),
-                title: Text(
-                  'Recetas',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 22,
-                    color: Colors.white,
-                  ),
-                ),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar.large(
+            pinned: true,
+            backgroundColor: AppColors.moss,
+            surfaceTintColor: AppColors.background,
+            title: const Text(
+              'Recetas',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
               ),
-
-              // El SearchBar se ancla en el 'bottom'. Al hacer scroll total, ocupa el lugar del título.
-              bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(60.0),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 12.0),
-                  child: Container(
-                    height: 45,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 4,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: const TextField(
-                      style: TextStyle(color: Colors.black87),
-                      decoration: InputDecoration(
-                        hintText: 'Buscar receta...',
-                        hintStyle: TextStyle(color: Colors.grey),
-                        prefixIcon: Icon(Icons.search, color: Colors.grey),
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(vertical: 10),
-                      ),
+            ),
+            actions: [
+              IconButton(
+                onPressed: () {},
+                icon: Icon(Icons.search_rounded),
+                tooltip: 'Buscar Receta',
+              ),
+              IconButton(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AddRecipePage())),
+                icon: Icon(Icons.add_rounded),
+                tooltip: 'Agregar Receta',
+              ),
+            ],
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: TextField(
+                controller: _searchController,
+                decoration: InputDecoration(
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                  hintText: 'Buscar recetas...',
+                  hintStyle: TextStyle(color: Colors.grey.shade500),
+                  prefixIcon: const Icon(Icons.search),
+                  suffixIcon: _searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear),
+                          onPressed: () => _searchController.clear(),
+                        )
+                      : null,
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: AppColors.brown,
+                      width: 1.5,
                     ),
                   ),
                 ),
               ),
             ),
-          ];
-        },
-        
-        // El contenido original de tus tarjetas va aquí en el body
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(8),
-          child: Column(
-            children: [
-              Card(
-                elevation: 2,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const ListTile(
-                      title: Text('Pan Tostado con Piña'),
-                      subtitle: Text(''),
-                      isThreeLine: false,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: <Widget>[
-                        TextButton(
-                          child: const Text('DETALLES'),
-                          onPressed: () {},
-                        ),
-                        const SizedBox(width: 8),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Card(
-                elevation: 2,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const ListTile(
-                      title: Text('Batata Con Pollo'),
-                      subtitle: Text('Saludable almuerzo de batatas con pechuga de pollo'),
-                      isThreeLine: true,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: <Widget>[
-                        TextButton(
-                          child: const Text('DETALLES'),
-                          onPressed: () {},
-                        ),
-                        const SizedBox(width: 8),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Card(
-                elevation: 2,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const ListTile(
-                      title: Text('Batata Con Pollo'),
-                      subtitle: Text('Saludable almuerzo de batatas con pechuga de pollo'),
-                      isThreeLine: true,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: <Widget>[
-                        TextButton(
-                          child: const Text('DETALLES'),
-                          onPressed: () {},
-                        ),
-                        const SizedBox(width: 8),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
           ),
-        ),
+          SliverPadding(
+            padding: const EdgeInsets.all(16),
+            // sliver: SliverList(
+            //   delegate: SliverChildBuilderDelegate(
+            //     (context, index) => const SizedBox.shrink(),
+            //     childCount: 0,
+            //   ),
+            // ),
+            sliver: SliverGrid.builder(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.68, // ajusta según tu contenido
+              ),
+              itemCount: _recipes.length,
+              itemBuilder: (context, index) => RecipeCard(
+                recipe: _recipes[index],
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => RecipeDetailPage(recipe: _recipes[index]),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
       ),
-      
-      // Mantenemos tu FAB con el heroTag para que no choque con el de la HomePage
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'fab_recipe_page', 
-        backgroundColor: AppColors.brown,
-        foregroundColor: Colors.white,
-        elevation: 2,
-        tooltip: 'Nueva Receta',
-        child: const Icon(Icons.add),
-        onPressed: () {},
-      ),
+
+      // floatingActionButton: FloatingActionButton(
+      //   heroTag: 'fab_recipe_page',
+      //   backgroundColor: AppColors.brown,
+      //   foregroundColor: Colors.white,
+      //   elevation: 2,
+      //   tooltip: 'Nueva Receta',
+      //   child: const Icon(Icons.add),
+      //   onPressed: () {},
+      // ),
     );
   }
 }

@@ -171,25 +171,25 @@ class _HomePageState extends State<HomePage> {
                   },
                 );
               });  
-            })
+            }),
           ],
         ),
       ),
-      floatingActionButton: ExpandableFab(
-        distance: 60.0, 
-        children: [
-          ActionButton(
-            onPressed: () {},
-            tooltip: 'Agregar Receta',
-            icon: const Icon(Icons.restaurant_menu),
-          ),
-          ActionButton(
-            onPressed: () {},
-            tooltip: 'Entrada a Diario',
-            icon: const Icon(Icons.book),
-          ),
-        ]
-      )
+      // floatingActionButton: ExpandableFab(
+      //   distance: 60.0, 
+      //   children: [
+      //     ActionButton(
+      //       onPressed: () {},
+      //       tooltip: 'Agregar Receta',
+      //       icon: const Icon(Icons.restaurant_menu),
+      //     ),
+      //     ActionButton(
+      //       onPressed: () {},
+      //       tooltip: 'Entrada a Diario',
+      //       icon: const Icon(Icons.book),
+      //     ),
+      //   ]
+      // )
     );
   }
 }
