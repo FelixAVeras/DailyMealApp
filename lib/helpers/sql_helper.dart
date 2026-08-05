@@ -1,4 +1,4 @@
-import 'package:dailymeal/models/meal_model.dart';
+import 'package:dailymeal/data/models/meal_model.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -48,11 +48,13 @@ class DBService {
     await db.execute('''
       CREATE TABLE meals (
         id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        remoteId    TEXT,
         name        TEXT    NOT NULL,
         description TEXT,
         date        TEXT    NOT NULL,
         type        TEXT    NOT NULL,
-        imagePath   TEXT
+        imagePath   TEXT,
+        isSynced    INTEGER DEFAULT 0
       )
     ''');
 

@@ -1,7 +1,7 @@
 import 'dart:io';
+import 'package:dailymeal/data/models/meal_model.dart';
 import 'package:dailymeal/helpers/appColors.dart';
 import 'package:dailymeal/helpers/sql_helper.dart';
-import 'package:dailymeal/models/meal_model.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -59,9 +59,9 @@ class _AddMealPageState extends State<AddMealPage> {
   void _showImageSourceSheet() {
     showModalBottomSheet(
       context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
+      // shape: const RoundedRectangleBorder(
+      //   borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      // ),
       builder : (ctx) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -70,25 +70,25 @@ class _AddMealPageState extends State<AddMealPage> {
             Container(
               width: 40, height: 4,
               decoration: BoxDecoration(
-                color: AppColors.grey300,
+                color: Colors.grey.shade300,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
             const SizedBox(height: 16),
             ListTile(
-              leading: const Icon(Icons.camera_alt_outlined, color: AppColors.moss),
+              leading: const Icon(Icons.camera_alt_outlined, color: AppColors.mutedTeal),
               title: const Text('Tomar foto'),
               onTap: () { Navigator.pop(ctx); _pickImage(ImageSource.camera); },
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined, color: AppColors.moss),
+              leading: const Icon(Icons.photo_library_outlined, color: AppColors.mutedTeal),
               title: const Text('Elegir de galería'),
               onTap: () { Navigator.pop(ctx); _pickImage(ImageSource.gallery); },
             ),
             if (_image != null)
               ListTile(
-                leading: const Icon(Icons.delete_outline, color: AppColors.error),
-                title: const Text('Quitar foto', style: TextStyle(color: AppColors.error)),
+                leading: const Icon(Icons.delete_outline, color: AppColors.burntPeach),
+                title: const Text('Quitar foto', style: TextStyle(color: AppColors.burntPeach)),
                 onTap: () { Navigator.pop(ctx); setState(() => _image = null); },
               ),
             const SizedBox(height: 16),
@@ -135,7 +135,7 @@ class _AddMealPageState extends State<AddMealPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(_isEditing ? 'Comida actualizada ✓' : 'Comida guardada ✓'),
-            backgroundColor: AppColors.success,
+            backgroundColor: AppColors.mutedTeal,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -146,9 +146,9 @@ class _AddMealPageState extends State<AddMealPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content         : Text('Error al guardar: $e'),
-            backgroundColor : AppColors.error,
-            behavior        : SnackBarBehavior.floating,
+            content: Text('Error al guardar: $e'),
+            backgroundColor: AppColors.burntPeach,
+            behavior: SnackBarBehavior.floating,
           ),
         );
       }
@@ -162,12 +162,8 @@ class _AddMealPageState extends State<AddMealPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title           : Text(_isEditing ? 'Editar Comida' : 'Nueva Comida'),
-        backgroundColor : AppColors.moss,
-        foregroundColor : Colors.white,
-        elevation       : 0,
+        title: Text(_isEditing ? 'Editar Comida' : 'Nueva Comida'),
       ),
       body: Form(
         key  : _formKey,
@@ -220,25 +216,25 @@ class _AddMealPageState extends State<AddMealPage> {
               width : double.infinity,
               height: 54,
               child : ElevatedButton(
-                style   : ElevatedButton.styleFrom(
-                  backgroundColor : AppColors.brown,
-                  foregroundColor : Colors.white,
-                  shape           : RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  elevation : 2,
-                  textStyle : const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.apricotCream,
+                  foregroundColor: AppColors.twilightIndigo,
+                  // shape: RoundedRectangleBorder(
+                  //   borderRadius: BorderRadius.circular(14),
+                  // ),
+                  elevation: 2,
+                  textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 onPressed: _isSaving ? null : _save,
-                child    : _isSaving
-                    ? const SizedBox(
-                        width: 22, height: 22,
-                        child: CircularProgressIndicator(
-                          color      : Colors.white,
-                          strokeWidth: 2.5,
-                        ),
-                      )
-                    : Text(_isEditing ? 'Actualizar Comida' : 'Guardar Comida'),
+                child: _isSaving
+                ? const SizedBox(
+                    width: 22, height: 22,
+                    child: CircularProgressIndicator(
+                      color      : Colors.white,
+                      strokeWidth: 2.5,
+                    ),
+                  )
+                : Text(_isEditing ? 'Actualizar Comida' : 'Guardar Comida'),
               ),
             ),
 
@@ -254,33 +250,33 @@ class _AddMealPageState extends State<AddMealPage> {
   Widget _buildLabel(String text) => Text(
     text,
     style: const TextStyle(
-      fontWeight : FontWeight.w600,
-      fontSize   : 14,
-      color      : AppColors.dark,
+      fontWeight: FontWeight.w600,
+      fontSize: 14,
+      color: Colors.black,
     ),
   );
 
   InputDecoration _inputDecoration(String hint, IconData icon) =>
     InputDecoration(
-      hintText      : hint,
-      prefixIcon    : Icon(icon, color: AppColors.moss),
-      filled        : true,
-      fillColor     : Colors.white,
-      border        : OutlineInputBorder(
-        borderRadius : BorderRadius.circular(12),
-        borderSide   : const BorderSide(color: AppColors.grey300),
+      hintText: hint,
+      prefixIcon: Icon(icon, color: AppColors.twilightIndigo),
+      filled: true,
+      fillColor: Colors.white,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: Colors.grey[300]!),
       ),
       enabledBorder : OutlineInputBorder(
         borderRadius : BorderRadius.circular(12),
-        borderSide   : const BorderSide(color: AppColors.grey300),
+        borderSide   : BorderSide(color: Colors.grey[300]!),
       ),
       focusedBorder : OutlineInputBorder(
         borderRadius : BorderRadius.circular(12),
-        borderSide   : const BorderSide(color: AppColors.moss, width: 2),
+        borderSide   : const BorderSide(color: AppColors.twilightIndigo, width: 2),
       ),
       errorBorder   : OutlineInputBorder(
         borderRadius : BorderRadius.circular(12),
-        borderSide   : const BorderSide(color: AppColors.error),
+        borderSide   : const BorderSide(color: AppColors.burntPeach),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     );
@@ -299,41 +295,41 @@ class _ImagePicker extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
+        // borderRadius: BorderRadius.circular(16),
         child: Container(
           height: 200,
           width : double.infinity,
-          color : AppColors.tan.withOpacity(0.3),
+          color : AppColors.apricotCream.withValues(alpha: 0.3),
           child : image == null
-              ? Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
-                    Icon(Icons.add_a_photo_outlined, size: 48, color: AppColors.brown),
-                    SizedBox(height: 10),
-                    Text('Añadir foto',
-                      style: TextStyle(color: AppColors.brown, fontWeight: FontWeight.w600)),
-                    SizedBox(height: 4),
-                    Text('Cámara o galería',
-                      style: TextStyle(color: AppColors.grey500, fontSize: 12)),
-                  ],
-                )
-              : Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.file(image!, fit: BoxFit.cover),
-                    Positioned(
-                      top: 8, right: 8,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color        : Colors.black54,
-                          borderRadius : BorderRadius.circular(20),
-                        ),
-                        padding: const EdgeInsets.all(6),
-                        child  : const Icon(Icons.edit, color: Colors.white, size: 18),
+          ? Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Icon(Icons.add_a_photo_outlined, size: 48, color: AppColors.twilightIndigo),
+                SizedBox(height: 10),
+                Text('Añadir foto',
+                  style: TextStyle(color: AppColors.twilightIndigo, fontWeight: FontWeight.w600)),
+                SizedBox(height: 4),
+                Text('Cámara o galería',
+                  style: TextStyle(color: Colors.black, fontSize: 12)),
+              ],
+            )
+            : Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.file(image!, fit: BoxFit.cover),
+                  Positioned(
+                    top: 8, right: 8,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color        : Colors.black54,
+                        borderRadius : BorderRadius.circular(20),
                       ),
+                      padding: const EdgeInsets.all(6),
+                      child  : const Icon(Icons.edit, color: Colors.white, size: 18),
                     ),
-                  ],
-                ),
+                  ),
+                ],
+              ),
         ),
       ),
     );
@@ -358,8 +354,10 @@ class _MealTypeSelector extends StatelessWidget {
       runSpacing: 8,
       children: types.map((type) {
         final bool isSelected = type == selected;
-        final Color bgColor   = AppColors.mealTypeColors[type]   ?? AppColors.grey100;
-        final Color textColor = AppColors.mealTypeTextColors[type] ?? AppColors.grey700;
+        final Color bgColor = Colors.grey[100]!;
+        final Color textColor = Colors.grey[700]!;
+        // final Color bgColor   = AppColors.mealTypeColors[type] ?? AppColors.grey100;
+        // final Color textColor = AppColors.mealTypeTextColors[type] ?? AppColors.grey700;
 
         return GestureDetector(
           onTap: () => onChanged(type),

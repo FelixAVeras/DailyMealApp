@@ -1,8 +1,8 @@
 import 'dart:io';
+import 'package:dailymeal/data/models/meal_model.dart';
 import 'package:dailymeal/helpers/appColors.dart';
 import 'package:dailymeal/helpers/sql_helper.dart';
-import 'package:dailymeal/models/meal_model.dart';
-import 'package:dailymeal/pages/journal/add_meal_page.dart';
+import 'package:dailymeal/ui/pages/addMeal_page.dart';
 import 'package:flutter/material.dart';
 
 class MealDetailPage extends StatelessWidget {
@@ -34,7 +34,7 @@ class MealDetailPage extends StatelessWidget {
             child    : const Text('Cancelar'),
           ),
           TextButton(
-            style    : TextButton.styleFrom(foregroundColor: AppColors.error),
+            style    : TextButton.styleFrom(foregroundColor: AppColors.burntPeach),
             onPressed: () => Navigator.pop(ctx, true),
             child    : const Text('Eliminar'),
           ),
@@ -52,18 +52,16 @@ class MealDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color typeColor = AppColors.mealTypeColors[meal.type]     ?? AppColors.grey100;
-    final Color textColor = AppColors.mealTypeTextColors[meal.type] ?? AppColors.grey700;
+    final Color typeColor = Colors.grey[100]!;
+    final Color textColor = Colors.grey[700]!;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: CustomScrollView(
         slivers: [
-          // ── SliverAppBar con imagen hero ──────────────────────────────
           SliverAppBar(
             expandedHeight  : 320,
             pinned          : true,
-            backgroundColor : AppColors.moss,
+            backgroundColor : AppColors.mutedTeal,
             foregroundColor : Colors.white,
             actions         : [
               IconButton(
@@ -84,9 +82,8 @@ class MealDetailPage extends StatelessWidget {
                       fit: BoxFit.cover,
                     )
                   : Container(
-                      color: AppColors.tan.withOpacity(0.4),
-                      child: const Icon(Icons.restaurant,
-                          size: 100, color: Colors.white54),
+                      color: AppColors.mutedTeal.withValues(alpha: 0.4),
+                      child: const Icon(Icons.restaurant, size: 100, color: Colors.white54),
                     ),
             ),
           ),
@@ -105,7 +102,7 @@ class MealDetailPage extends StatelessWidget {
                     style: const TextStyle(
                       fontSize   : 28,
                       fontWeight : FontWeight.bold,
-                      color      : AppColors.dark,
+                      color      : AppColors.twilightIndigo,
                       height     : 1.2,
                     ),
                   ),
@@ -131,14 +128,14 @@ class MealDetailPage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const Icon(Icons.calendar_today_outlined,
-                          size: 15, color: AppColors.grey500),
+                      Icon(Icons.calendar_today_outlined,
+                          size: 15, color: Colors.grey[500]!),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
                           meal.formattedDate,
-                          style: const TextStyle(
-                              fontSize: 13, color: AppColors.grey500),
+                          style: TextStyle(
+                              fontSize: 13, color: Colors.grey[500]),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -148,12 +145,12 @@ class MealDetailPage extends StatelessWidget {
                   // Descripción
                   if (meal.description.isNotEmpty) ...[
                     const SizedBox(height: 24),
-                    const Text(
+                    Text(
                       'Descripción / Ingredientes',
                       style: TextStyle(
                         fontWeight : FontWeight.bold,
                         fontSize   : 13,
-                        color      : AppColors.grey700,
+                        color      : Colors.grey[700],
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -164,13 +161,13 @@ class MealDetailPage extends StatelessWidget {
                       decoration : BoxDecoration(
                         color       : Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border      : Border.all(color: AppColors.grey300),
+                      border      : Border.all(color: Colors.grey[300]!),
                       ),
                       child: Text(
                         meal.description,
                         style: const TextStyle(
                           fontSize  : 16,
-                          color     : AppColors.dark,
+                          color     : Colors.black,
                           height    : 1.5,
                         ),
                       ),
@@ -178,8 +175,8 @@ class MealDetailPage extends StatelessWidget {
                   ],
 
                   // Espacio para próxima sección de análisis IA
-                  const SizedBox(height: 24),
-                  _AnalysisPlaceholder(),
+                  // const SizedBox(height: 24),
+                  // _AnalysisPlaceholder(),
 
                 ],
               ),
@@ -192,41 +189,41 @@ class MealDetailPage extends StatelessWidget {
 }
 
 /// Placeholder visual para cuando integremos el análisis con Claude
-class _AnalysisPlaceholder extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width      : double.infinity,
-      padding    : const EdgeInsets.all(20),
-      decoration : BoxDecoration(
-        color       : AppColors.moss.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(16),
-        border      : Border.all(color: AppColors.moss.withOpacity(0.2)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
-          Row(
-            children: [
-              Icon(Icons.auto_awesome, color: AppColors.moss, size: 20),
-              SizedBox(width: 8),
-              Text(
-                'Análisis Nutricional',
-                style: TextStyle(
-                  fontWeight : FontWeight.bold,
-                  color      : AppColors.moss,
-                  fontSize   : 15,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10),
-          Text(
-            'Próximamente podrás ver qué nutrientes aporta este plato, si encaja con tus objetivos y qué podrías mejorar.',
-            style: TextStyle(color: AppColors.grey700, fontSize: 13, height: 1.5),
-          ),
-        ],
-      ),
-    );
-  }
-}
+// class _AnalysisPlaceholder extends StatelessWidget {
+//   @override
+//   Widget build(BuildContext context) {
+//     return Container(
+//       width      : double.infinity,
+//       padding    : const EdgeInsets.all(20),
+//       decoration : BoxDecoration(
+//         color       : AppColors.moss.withOpacity(0.08),
+//         borderRadius: BorderRadius.circular(16),
+//         border      : Border.all(color: AppColors.moss.withOpacity(0.2)),
+//       ),
+//       child: Column(
+//         crossAxisAlignment: CrossAxisAlignment.start,
+//         children: const [
+//           Row(
+//             children: [
+//               Icon(Icons.auto_awesome, color: AppColors.moss, size: 20),
+//               SizedBox(width: 8),
+//               Text(
+//                 'Análisis Nutricional',
+//                 style: TextStyle(
+//                   fontWeight : FontWeight.bold,
+//                   color      : AppColors.moss,
+//                   fontSize   : 15,
+//                 ),
+//               ),
+//             ],
+//           ),
+//           SizedBox(height: 10),
+//           Text(
+//             'Próximamente podrás ver qué nutrientes aporta este plato, si encaja con tus objetivos y qué podrías mejorar.',
+//             style: TextStyle(color: AppColors.grey700, fontSize: 13, height: 1.5),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
